@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 🖤</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #000;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .home h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .home p {
+      font-size: 1rem;
+      color: #d1d1d1;
+      max-width: 320px;
+      margin-bottom: 28px;
+    }
+
+    .home button {
+      background-color: #e63946;
+      color: #fff;
+      border: none;
+      padding: 14px 26px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
+
+    .home button:active {
+      transform: scale(0.97);
+    }
+
+    .tiny-text {
+      margin-top: 40px;
+      font-size: 0.75rem;
+      color: #777;
+    }
+    
+  .chat {
+  min-height: 100vh;
+  background-color: #000;
+  padding: 60px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bubble {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.left {
+  align-self: flex-start;
+  background-color: #1a1a1a;
+  color: #fff;
+  border-top-left-radius: 4px;
+}
+
+.right {
+  align-self: flex-end;
+  background-color: #e63946;
+  color: #fff;
+  border-top-right-radius: 4px;
+}
+
+.right {
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.35);
+}
+
+/* Animation base */
+.bubble {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* When visible */
+.bubble.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Home disappear animation */
+.home.hide {
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  pointer-events: none;
+}
+
+.memories {
+  min-height: 100vh;
+  background-color: #0d0d0d;
+  padding: 40px 16px;
+  text-align: center;
+  color: #fff;
+}
+
+.memories h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+
+.memory-card {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.memory-card img {
+  max-width: 90%;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+}
+
+.memory-card p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  max-width: 300px;
+  line-height: 1.4;
+  color: #d1d1d1;
+}
+
+.memory-card img {
+  width: 90%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.memory-card img {
+  border: 2px solid #e63946;
+}
+
+/* Teasing button */
+.reveal-btn {
+  background-color: #e63946;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.reveal-btn:active {
+  transform: scale(0.95);
+}
+
+/* Curtain overlay */
+#curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0d0d0d;
+  z-index: 1000;
+  transform: translateY(-100%);
+  transition: transform 1s ease;
+}
+
+/* Show curtain */
+#curtain.active {
+  transform: translateY(0);
+}
+
+/* Memories fade-in */
+.memories {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.memories.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heart-burst {
+  position: absolute;
+  font-size: 20px;
+  color: #e63946;
+  animation: floatHeart 1s ease-out forwards;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes floatHeart {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.5); }
+}
+
+.letter {
+  min-height: 100vh;
+  background-color: #0d0d0d;
+  padding: 40px 16px;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.letter h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+
+#letter-content p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  max-width: 320px;
+  margin: 12px auto;
+  opacity: 0; /* start hidden */
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+#letter-content p.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reasons {
+  min-height: 100vh;
+  background-color: #0d0d0d;
+  padding: 40px 16px;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.reasons h2, #final-surprise h3 {
+  font-family:'Poppins',sans-serif;
+  font-weight:700;
+  font-size:2rem;
+  margin-bottom:24px;
+}
+
+#reasons-content p {
+  font-family:'Inter',sans-serif;
+  font-size:1rem;
+  max-width:320px;
+  margin:12px auto;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity 0.5s ease, transform 0.5s ease;
+}
+#reasons-content p.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+#final-surprise p {
+  font-family:'Inter',sans-serif;
+  font-size:1rem;
+  color:#d1d1d1;
+  margin-top:12px;
+}
+.final-heart {
+  position: absolute;
+  font-size: 18px;
+  color: #e63946;
+  opacity: 0.8;
+  animation: floatFinalHeart 2s ease-out forwards;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes floatFinalHeart {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-80px) scale(1.5); opacity: 0; }
+}
+
+.valentine-final {
+  min-height: 100vh;
+  background-color: #0d0d0d;
+  padding: 40px 16px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button */
+#final-tease-btn {
+  background-color:#e63946;
+  color:#fff;
+  border:none;
+  padding:16px 32px;
+  border-radius:30px;
+  font-size:1.1rem;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(230,57,70,0.4);
+  transition: transform 0.2s ease;
+}
+#final-tease-btn:active { transform: scale(0.95); }
+
+/* Final page */
+#final-page {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background-color:#0d0d0d;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+  opacity:0;
+  transform: scale(0.8);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+#final-page.show {
+  opacity:1;
+  transform: scale(1);
+}
+
+#final-page h1 {
+  font-family:'Poppins',sans-serif;
+  font-weight:700;
+  font-size:2.5rem;
+  color:#e63946;
+}
+  </style>
+</head>
+
+<body>
+  
+  <div id="curtain"></div>
+
+  <section class="home">
+    <h1>So… I did a thing.</h1>
+
+    <p>
+      Okay listen. I made you something, because words werent enough this time.  
+      And yes, this is a little dramatic.
+    </p>
+
+    <button onclick="goNext()">
+      Im curious 😌
+    </button>
+
+    <div class="tiny-text">
+      Best viewed with a smile :)
+    </div>
+  </section>
+  
+<section id="conversation" class="chat">
+  <div class="bubble left">
+    Okay so… hi.
+  </div>
+
+  <div class="bubble right">
+    I’ve been thinking about you. like always 
+  </div>
+
+  <div class="bubble left">
+    And before you say anything, yes —
+  </div>
+
+  <div class="bubble right">
+    this is me being extra. whats the surprise there 
+  </div>
+
+  <div class="bubble left">
+    But you make me want to do things properly. only for you
+  </div>
+
+  <div class="bubble right">
+    Like making you a whole website.
+  </div>
+
+  <div class="bubble left">
+    Which is kinda insane. totally insane actually bebishu
+  </div>
+
+  <div class="bubble right">
+    But also very on brand for your babishah. i mean did you not see this coming? 
+  </div>
+
+  <div class="bubble left">
+    I just wanted you to know…
+  </div>
+
+  <div class="bubble right">
+    I really, really love you my luna🖤 Even more than those adorable kids we saw when you popped the official question
+  </div>
+</section>
+
+<div id="reveal-container" style="text-align:center; margin:30px 0;">
+  <button id="reveal-button" class="reveal-btn">heheheheheeh try me 😏 </button>
+</div>
+
+<section id="memories" class="memories">
+  <h2>Our Memories 🖤</h2>
+
+  <div class="memory-card">
+    <img src="Photo1.jpg" alt="Memory 1">
+    <p>This was the day I realized you as a partner would be a dream....guess now im living the dream😏</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="Photo2.jpg" alt="Memory 2">
+    <p>I still have no idea who won the race or what the heck was happening...but i loved the fact that you were there 😂</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="Photo3.jpg" alt="Memory 3">
+    <p>Our first unofficial date </p>
+  </div>
+
+  <div class="memory-card">
+    <img src="Photo4.jpg" alt="Memory 4">
+    <p>Your hugs will always be my favorite</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="photo5.jpg" alt="Memory 5">
+    <p>The way you secretly pull me a bit closer to you😆</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="photo6.jpg" alt="Memory 6">
+    <p>This one screams “chaos and love” at the same time ❤️‍🔥</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="photo7.jpg" alt="Memory 7">
+    <p>Your smile makes this photo so much more magical🌅</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="photo8.jpg" alt="Memory 8">
+    <p>When you know this is how ill react when you do things like this ❤️ </p>
+  </div>
+
+  <div class="memory-card">
+    <img src="photo9.jpg" alt="Memory 9">
+    <p>I cant wait to show off in a red dress like this in front of you 🖤</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="Photo10.jpg" alt="Memory 10">
+    <p>And finally… the best picture... i cant wait to take one like this with you in real life🥰</p>
+  </div>
+</section>
+
+<section id="letter" class="letter">
+  <h2>My Letter to You 🖤</h2>
+
+  <!-- Folded letter / tease button -->
+  <div id="letter-tease-container" style="margin-top:20px;">
+    <button id="letter-tease-btn" class="reveal-btn">Open the Letter ✉️</button>
+  </div>
+
+  <!-- Actual letter content, hidden initially -->
+  <div id="letter-content" style="display:none;">
+    <p>Hey you… yes, you, my babieeshuuu 😏</p>
+    <p>I just wanted to tell you… every day with you is my favoriteeee 🖤</p>
+    <p>I love the chaos we make together, the laughs, the little fights (and tantrums), the cuddles, the lame jokes… everything.</p>
+    <p>Being with you makes life brighter, wilder, and so much more fun and enjoyable 😆</p>
+    <p>You make me feel loved and cherished and pretty and I cant wait to treat you a 100 times better </p>
+    <p>So here’s me, telling you… I love you, more than words (or websites) can say ❤️</p>
+  </div>
+</section>
+
+<section id="reasons" class="reasons">
+  <h2>Reasons I Love You 🖤</h2>
+
+  <!-- Teasing button to reveal reasons -->
+  <div id="reasons-tease-container" style="margin-top:20px; text-align:center;">
+    <button id="reasons-tease-btn" class="reveal-btn">Show me why you love me 😏</button>
+  </div>
+
+  <!-- Reasons list, hidden initially -->
+  <div id="reasons-content" style="display:none;">
+    <p>You make me forget that im even upset</p>
+    <p>You make me laugh when I shouldn’t 😆</p>
+    <p>Your hugs are the safest place 🫂</p>
+    <p>We create chaos together 🖤</p>
+    <p>Your smile can fix my worst days 😍</p>
+    <p>Every day with you feels like an adventure 🏝️</p>
+    <p>You understand my weirdness perfectly 😏</p>
+    <p>Even your tiny annoyances are adorable 🥹</p>
+    <p>You make me want to be better every day 💪</p>
+    <p>Simply… I love you more than anything ❤️</p>
+  </div>
+
+  <!-- Final surprise message -->
+  <div id="final-surprise" style="display:none; margin-top:30px;">
+    <h3>And the best part…</h3>
+    <p>…you’re mine forever 😘🖤</p>
+    <img src="surprise.jpg" alt="Surprise!" style="width:70%; border-radius:20px; box-shadow:0 6px 20px rgba(230,57,70,0.4); margin-top:12px;">
+  </div>
+</section>
+
+<section id="valentine-final" class="valentine-final">
+  <!-- Teasing button -->
+  <div id="final-tease-container" style="text-align:center; margin-top:30px;">
+    <button id="final-tease-btn" class="reveal-btn">One last thing… 😏</button>
+  </div>
+
+  <!-- Full-screen final reveal -->
+  <div id="final-page" style="display:none;">
+    <h1>Happy Valentine’s Day, my love 😘🖤</h1>
+  </div>
+</section>
+
+<script>
+function goNext() {
+  const home = document.querySelector(".home");
+  home.classList.add("hide"); // fade out landing
+
+  setTimeout(() => {
+    document.getElementById("conversation").scrollIntoView({
+      behavior: "smooth"
+    });
+    startChatAnimation();
+  }, 800);
+}
+
+function startChatAnimation() {
+  const bubbles = document.querySelectorAll(".bubble");
+  let index = 0;
+
+  function showNextBubble() {
+    if (index < bubbles.length) {
+      bubbles[index].classList.add("show");
+      bubbles[index].scrollIntoView({ behavior: "smooth", block: "end" });
+      index++;
+      setTimeout(showNextBubble, 650);
+    } else {
+  // Show teasing button
+  const revealBtn = document.getElementById("reveal-button");
+  if (revealBtn) {
+    revealBtn.style.display = "inline-block";
+
+    // Auto-scroll to button
+    revealBtn.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+}
+  }
+
+  showNextBubble();
+}
+
+// Button click → curtain + memories reveal
+document.getElementById("reveal-button").addEventListener("click", () => {
+  const curtain = document.getElementById("curtain");
+  const memories = document.getElementById("memories");
+
+  // Activate curtain
+  curtain.classList.add("active");
+
+  // After curtain slides down, show memories and remove button
+  setTimeout(() => {
+    memories.classList.add("show");
+    curtain.classList.remove("active"); // optional: curtain slides back up
+    document.getElementById("reveal-button").style.display = "none";
+    memories.scrollIntoView({ behavior: "smooth" });
+  }, 1000); // matches curtain transition
+});
+
+// Wait until user scrolls near the bottom of Memories
+const letterBtn = document.getElementById("letter-tease-btn");
+const letterContent = document.getElementById("letter-content");
+
+window.addEventListener("scroll", () => {
+  const memoriesBottom = memories.getBoundingClientRect().bottom;
+  const windowHeight = window.innerHeight;
+
+  if(memoriesBottom < windowHeight + 50){ // 50px buffer
+    letterBtn.style.display = "inline-block";
+  }
+});
+
+// On click → reveal letter line by line
+letterBtn.addEventListener("click", () => {
+  letterBtn.style.display = "none";
+  letterContent.style.display = "block";
+
+  const paragraphs = letterContent.querySelectorAll("p");
+  let index = 0;
+
+  function showNext() {
+    if (index < paragraphs.length) {
+      paragraphs[index].classList.add("show");
+      paragraphs[index].scrollIntoView({behavior:"smooth", block:"center"});
+      index++;
+      setTimeout(showNext, 800);
+    }
+  }
+
+  showNext();
+});
+
+// Teasing button to start revealing reasons
+const reasonsBtn = document.getElementById("reasons-tease-btn");
+const reasonsContent = document.getElementById("reasons-content");
+const finalSurprise = document.getElementById("final-surprise");
+
+reasonsBtn.addEventListener("click", () => {
+  reasonsBtn.style.display = "none";
+  reasonsContent.style.display = "block";
+
+  const paragraphs = reasonsContent.querySelectorAll("p");
+  let index = 0;
+
+  function showNext() {
+    if (index < paragraphs.length) {
+      paragraphs[index].classList.add("show");
+      paragraphs[index].scrollIntoView({behavior:"smooth", block:"center"});
+      index++;
+      setTimeout(showNext, 700); // adjust delay for pacing
+    } else {
+      // After all reasons revealed, show final surprise
+      setTimeout(() => {
+        finalSurprise.style.display = "block";
+        finalSurprise.scrollIntoView({behavior:"smooth", block:"center"});
+      }, 500);
+    }
+  }
+
+  showNext();
+  // Show subtle hearts on final surprise
+function floatHearts(count=8) {
+  const containerRect = finalSurprise.getBoundingClientRect();
+  for(let i=0;i<count;i++){
+    const heart = document.createElement("span");
+    heart.textContent="❤️";
+    heart.className="final-heart";
+
+    // Random position within the final surprise container
+    heart.style.left = (containerRect.left + Math.random()*containerRect.width) + "px";
+    heart.style.top = (containerRect.top + Math.random()*containerRect.height) + "px";
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000); // remove after animation
+  }
+}
+
+// Call it right after final surprise appears
+setTimeout(() => {
+  floatHearts();
+}, 300);
+});
+</script>
+
+</body>
+</html>
